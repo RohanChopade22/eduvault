@@ -1,0 +1,10 @@
+{
+  "name": "EduVault",
+  "short_name": "EduVault",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f6f8fb",
+  "theme_color": "#0f766e",
+  "description": "Engineering notes, previous year question papers, important questions, and premium study material."
+}
+

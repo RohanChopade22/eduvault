@@ -1,0 +1,14 @@
+node_modules
+dist
+.firebase
+.firebaserc.local
+firebase-debug.log
+firestore-debug.log
+ui-debug.log
+.env
+.env.local
+.env.*.local
+functions/node_modules
+functions/.runtimeconfig.json
+coverage
+

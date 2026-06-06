@@ -1,0 +1,32 @@
+rules_version = '2';
+
+service firebase.storage {
+  match /b/{bucket}/o {
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    function isAdmin() {
+      return signedIn() && request.auth.token.admin == true;
+    }
+
+    function canReadContent() {
+      return resource.metadata.premiumOnly != "true"
+        || (signedIn() && (request.auth.token.premium == true || request.auth.token.admin == true));
+    }
+
+    match /notes/{allPaths=**} {
+      allow read: if canReadContent();
+      allow write: if isAdmin()
+        && request.resource.size < 30 * 1024 * 1024
+        && request.resource.contentType == "application/pdf";
+    }
+
+    match /papers/{allPaths=**} {
+      allow read: if canReadContent();
+      allow write: if isAdmin()
+        && request.resource.size < 30 * 1024 * 1024
+        && request.resource.contentType == "application/pdf";
+    }
+  }
+}

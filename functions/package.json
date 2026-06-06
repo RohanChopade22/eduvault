@@ -1,0 +1,15 @@
+{
+  "name": "eduvault-functions",
+  "version": "1.0.0",
+  "private": true,
+  "main": "index.js",
+  "engines": {
+    "node": "20"
+  },
+  "dependencies": {
+    "firebase-admin": "^13.0.2",
+    "firebase-functions": "^6.2.0",
+    "razorpay": "^2.9.5"
+  }
+}
+
